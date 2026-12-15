@@ -48,7 +48,7 @@ public class ItemServiceImpl implements ItemService {
 
     public List<ItemDto> getItemsBySearch(String text, Long userId) {
         if (users.userExists(userId)) {
-            return items.getItemsBySearch(text);
+            return items.getItemsBySearch(text.toUpperCase());
         } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 

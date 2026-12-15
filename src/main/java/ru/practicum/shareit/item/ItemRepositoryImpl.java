@@ -26,9 +26,9 @@ public class ItemRepositoryImpl implements ItemRepository {
 
     @Override
     public List<ItemDto> getItemsBySearch(String text) {
-        return items.stream().filter((item) -> (item.getName().contains(text)
-                || item.getDescription().contains(text)) && item.getAvailable()
-                .equals(true)).map(ItemMapper::toItemDto).toList();
+        return items.stream().filter((item) -> ((item.getName().toUpperCase().contains(text)
+                        || item.getDescription().toUpperCase().contains(text)) && item.getAvailable().equals(true)))
+                .map(ItemMapper::toItemDto).toList();
     }
 
     @Override
