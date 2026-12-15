@@ -8,7 +8,6 @@ import ru.practicum.shareit.exception.ValidationException;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.user.UserService;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -47,13 +46,15 @@ public class ItemServiceImpl implements ItemService {
         } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 
-    public List<ItemDto> getItemsBySearch(String text) {
-        return new ArrayList<>();
+    public List<ItemDto> getItemsBySearch(String text, Long userId) {
+        if (users.userExists(userId)) {
+            return items.getItemsBySearch(text);
+        } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 
     private void validateItem(ItemDto item) {
         ValidationException err = null;
-        if (item.getAvailable() == null || item.getDescription() == null || item.getName() == null) {
+        if (item.getAvailable() == null || item.getDescription() == null || item.getName() == null || item.getName().isBlank()) {
             err = new ValidationException("Нет данных о предмете!");
         }
         if (err != null) throw err;

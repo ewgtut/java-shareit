@@ -25,6 +25,13 @@ public class ItemRepositoryImpl implements ItemRepository {
     }
 
     @Override
+    public List<ItemDto> getItemsBySearch(String text) {
+        return items.stream().filter((item) -> (item.getName().contains(text)
+                || item.getDescription().contains(text)) && item.getAvailable()
+                .equals(true)).map(ItemMapper::toItemDto).toList();
+    }
+
+    @Override
     public ItemDto save(Long id, ItemDto item) {
         var newItem = ItemMapper.toItem(item);
         var user = users.getUser(id).get();

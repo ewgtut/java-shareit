@@ -37,8 +37,8 @@ public class ItemController {
     }
 
     @GetMapping("/search")
-    public List<ItemDto> search(@RequestParam String text) {
-        return itemService.getItemsBySearch(text);
+    public List<ItemDto> search(@RequestParam String text, @RequestHeader("X-Sharer-User-Id") long userId) {
+        return itemService.getItemsBySearch(text, userId);
     }
 
 

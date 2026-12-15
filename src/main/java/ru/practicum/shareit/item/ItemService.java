@@ -13,5 +13,5 @@ public interface ItemService {
 
     List<ItemDto> getItems(Long userId);
 
-    List<ItemDto> getItemsBySearch(String text);
+    List<ItemDto> getItemsBySearch(String text, Long userId);
 }

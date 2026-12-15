@@ -8,6 +8,8 @@ import java.util.Optional;
 public interface ItemRepository {
     List<ItemDto> getItems(Long userId);
 
+    List<ItemDto> getItemsBySearch(String text);
+
     ItemDto save(Long id, ItemDto item);
 
     ItemDto updateItem(Long id, ItemDto item);
