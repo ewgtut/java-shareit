@@ -1,4 +1,4 @@
-package ru.yandex.practicum.filmorate.controller;
+package ru.practicum.shareit.error;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;

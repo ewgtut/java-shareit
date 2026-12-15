@@ -64,7 +64,7 @@ public class UserServiceImpl implements UserService {
         if (!Pattern.compile(emailPattern).matcher(user.getEmail()).matches()) {
             err = new ValidationException("E-mail не правильного формата!");
         }
-        if (user.getName() == null || user.getName().isBlank() || user.getName().contains(" ")) {
+        if (user.getName() == null || user.getName().isBlank()) {
             err = new ValidationException("Name не может быть пустым или с пробелом");
         }
         if (err != null) {
