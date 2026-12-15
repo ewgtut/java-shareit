@@ -1,12 +1,42 @@
 package ru.practicum.shareit.item;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+import ru.practicum.shareit.item.dto.ItemDto;
 
-/**
- * TODO Sprint add-controllers.
- */
+import java.util.List;
+
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/items")
 public class ItemController {
+
+    private final ItemService itemService;
+
+    @PostMapping
+    public ItemDto saveItem(@RequestBody ItemDto item, @RequestHeader("X-Sharer-User-Id") long userId) {
+        return itemService.saveItem(item);
+    }
+
+    @PatchMapping
+    public ItemDto patchItem(@RequestBody ItemDto item, @RequestHeader("X-Sharer-User-Id") long userId) {
+        return itemService.patchItem(item, userId);
+    }
+
+    @GetMapping("/{itemId}")
+    public ItemDto getItem(@PathVariable(name = "itemId") long itemId, @RequestHeader("X-Sharer-User-Id") long userId) {
+        return itemService.getItem(itemId);
+    }
+
+    @GetMapping
+    public List<ItemDto> getItems(@RequestHeader("X-Sharer-User-Id") long userId) {
+        return itemService.getItems();
+    }
+
+    @GetMapping("/search")
+    public List<ItemDto> search(@RequestParam String text) {
+        return itemService.getItemsBySearch(text);
+    }
+
+
 }

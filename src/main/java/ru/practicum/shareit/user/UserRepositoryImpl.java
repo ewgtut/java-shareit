@@ -1,0 +1,54 @@
+package ru.practicum.shareit.user;
+
+
+import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@Component
+public class UserRepositoryImpl implements UserRepository {
+    private final List<User> users = new ArrayList<>();
+
+    @Override
+    public List<UserDto> findAll() {
+        return users.stream().map(UserMapper::toUserDto).toList();
+    }
+
+    @Override
+    public UserDto save(User user) {
+        user.setId(getId());
+        users.add(user);
+        return UserMapper.toUserDto(user);
+    }
+
+    @Override
+    public UserDto updateUser(User user) {
+        deleteUser(user.getId());
+        return this.save(user);
+    }
+
+    @Override
+    public Optional<UserDto> getUser(Long id) {
+        var user = users.stream().filter((u) -> u.getId() == id).findFirst();
+        if (user.isPresent()) {
+            return Optional.of(UserMapper.toUserDto(user.get()));
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public void deleteUser(Long id) {
+        users.removeIf((user) -> user.getId() == id);
+    }
+
+    private long getId() {
+        long lastId = users.stream()
+                .mapToLong(User::getId)
+                .max()
+                .orElse(0);
+        return lastId + 1;
+    }
+}

@@ -1,0 +1,17 @@
+package ru.practicum.shareit.item;
+
+import ru.practicum.shareit.item.dto.ItemDto;
+
+import java.util.List;
+
+public interface ItemService {
+    ItemDto saveItem(ItemDto item);
+
+    ItemDto patchItem(ItemDto item, Long userId);
+
+    ItemDto getItem(Long itemId);
+
+    List<ItemDto> getItems();
+
+    List<ItemDto> getItemsBySearch(String text);
+}
