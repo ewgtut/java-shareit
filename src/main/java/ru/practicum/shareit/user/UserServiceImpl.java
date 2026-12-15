@@ -1,13 +1,16 @@
 package ru.practicum.shareit.user;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ru.practicum.shareit.exception.NoSuchEntityException;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-    private UserRepository users;
+
+    private final UserRepository users;
 
     public List<UserDto> getAllUsers() {
         return users.findAll();
