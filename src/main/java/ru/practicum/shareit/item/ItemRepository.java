@@ -1,11 +1,11 @@
 package ru.practicum.shareit.item;
 
-import ru.practicum.shareit.item.model.Item;
+import ru.practicum.shareit.item.dto.ItemDto;
 
 import java.util.List;
 
 public interface ItemRepository {
-    List<Item> findAll();
+    List<ItemDto> findAll();
 
-    Item save(Item item);
+    ItemDto save(Long id, ItemDto item);
 }

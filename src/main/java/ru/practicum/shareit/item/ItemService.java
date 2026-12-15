@@ -5,7 +5,7 @@ import ru.practicum.shareit.item.dto.ItemDto;
 import java.util.List;
 
 public interface ItemService {
-    ItemDto saveItem(ItemDto item);
+    ItemDto saveItem(Long id, ItemDto item);
 
     ItemDto patchItem(ItemDto item, Long userId);
 

@@ -58,7 +58,8 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-    private boolean userExists(Long id) {
+    @Override
+    public boolean userExists(Long id) {
         var user = users.getUser(id);
         return user.isPresent();
     }

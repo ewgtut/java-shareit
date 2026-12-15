@@ -10,9 +10,18 @@ public class ItemMapper {
                 item.getId(),
                 item.getName(),
                 item.getDescription(),
+                item.isAvailable()
+        );
+    }
+
+    public static Item toItem(ItemDto item) {
+        return new Item(
+                item.getId(),
+                item.getName(),
+                item.getDescription(),
                 item.isAvailable(),
-                item.getOwner(),
-                item.getRequest()
+                null,
+                null
         );
     }
 }

@@ -15,7 +15,8 @@ public class ItemController {
 
     @PostMapping
     public ItemDto saveItem(@RequestBody ItemDto item, @RequestHeader("X-Sharer-User-Id") long userId) {
-        return itemService.saveItem(item);
+
+        return itemService.saveItem(Long.valueOf(userId), item);
     }
 
     @PatchMapping
