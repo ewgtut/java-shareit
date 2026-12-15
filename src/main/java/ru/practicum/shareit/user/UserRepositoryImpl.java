@@ -19,15 +19,17 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public UserDto save(UserDto user) {
-        user.setId(getId());
-        users.add(user);
-        return UserMapper.toUserDto(user);
+        var newUser = UserMapper.toUser(user);
+        newUser.setId(getId());
+        users.add(newUser);
+        return UserMapper.toUserDto(newUser);
     }
 
     @Override
     public UserDto updateUser(User user) {
         deleteUser(user.getId());
-        return this.save(user);
+        users.add(user);
+        return UserMapper.toUserDto(user);
     }
 
     @Override

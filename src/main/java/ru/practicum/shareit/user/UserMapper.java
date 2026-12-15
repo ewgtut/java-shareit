@@ -9,7 +9,7 @@ public class UserMapper {
     }
 
     public static User toUser(UserDto user) {
-        return new User(0,
+        return new User(0L,
                 user.getName(),
                 user.getEmail()
         );
