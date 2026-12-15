@@ -2,6 +2,7 @@ package ru.practicum.shareit.item;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import ru.practicum.shareit.exception.NoSuchEntityException;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.user.UserService;
 
@@ -17,8 +18,8 @@ public class ItemServiceImpl implements ItemService {
 
     public ItemDto saveItem(Long id, ItemDto item) {
         if (users.userExists(id)) {
-            items.save(id, item);
-        }
+            return items.save(id, item);
+        } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 
     public ItemDto patchItem(ItemDto item, Long userId) {
