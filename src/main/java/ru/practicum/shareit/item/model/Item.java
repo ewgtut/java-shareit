@@ -15,7 +15,7 @@ public class Item {
     private Long id;
     private String name;
     private String description;
-    private Boolean isAvailable;
+    private Boolean available;
     private UserDto owner;
     private ItemRequest request;
 }

@@ -47,7 +47,7 @@ public class ItemServiceImpl implements ItemService {
 
     private void validateItem(ItemDto item) {
         ValidationException err = null;
-        if (item.getIsAvailable() == null || item.getDescription() == null || item.getName() == null) {
+        if (item.getAvailable() == null || item.getDescription() == null || item.getName() == null) {
             err = new ValidationException("Нет данных о предмете!");
         }
         if (err != null) throw err;
