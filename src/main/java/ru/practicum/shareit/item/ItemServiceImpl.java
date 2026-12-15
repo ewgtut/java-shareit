@@ -8,6 +8,7 @@ import ru.practicum.shareit.exception.ValidationException;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.user.UserService;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -48,7 +49,9 @@ public class ItemServiceImpl implements ItemService {
 
     public List<ItemDto> getItemsBySearch(String text, Long userId) {
         if (users.userExists(userId)) {
-            return items.getItemsBySearch(text.toUpperCase());
+            if (text.isBlank()) {
+                return new ArrayList<>();
+            } else return items.getItemsBySearch(text.toUpperCase());
         } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 
