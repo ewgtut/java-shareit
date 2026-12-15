@@ -32,6 +32,22 @@ public class ItemRepositoryImpl implements ItemRepository {
         return ItemMapper.toItemDto(newItem);
     }
 
+    @Override
+    public ItemDto updateItem(Long id, ItemDto newItem) {
+        var oldItem = items.stream().filter((streamItem) -> streamItem.getId().equals(id)).findFirst().get();
+        if (newItem.getName() != null) {
+            oldItem.setName(newItem.getName());
+        }
+        if (newItem.getDescription() != null) {
+            oldItem.setDescription(newItem.getDescription());
+        }
+        return ItemMapper.toItemDto(oldItem);
+    }
+
+    public Long getOwnerId(Long itemId) {
+        return items.stream().filter((item) -> item.getId().equals(itemId)).findFirst().get().getOwner().getId();
+    }
+
     private long getId() {
         long lastId = items.stream()
                 .mapToLong(Item::getId)

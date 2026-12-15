@@ -10,7 +10,7 @@ public class ItemMapper {
                 item.getId(),
                 item.getName(),
                 item.getDescription(),
-                item.isAvailable()
+                item.getIsAvailable()
         );
     }
 
@@ -19,7 +19,7 @@ public class ItemMapper {
                 item.getId(),
                 item.getName(),
                 item.getDescription(),
-                item.isAvailable(),
+                item.getIsAvailable(),
                 null,
                 null
         );

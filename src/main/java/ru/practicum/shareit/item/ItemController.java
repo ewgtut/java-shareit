@@ -20,8 +20,8 @@ public class ItemController {
     }
 
     @PatchMapping
-    public ItemDto patchItem(@RequestBody ItemDto item, @RequestHeader("X-Sharer-User-Id") long userId) {
-        return itemService.patchItem(item, userId);
+    public ItemDto patchItem(@RequestBody ItemDto item, @PathVariable(name = "itemId") long itemId, @RequestHeader("X-Sharer-User-Id") long userId) {
+        return itemService.patchItem(item, itemId, userId);
     }
 
     @GetMapping("/{itemId}")

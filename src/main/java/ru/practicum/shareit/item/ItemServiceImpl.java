@@ -2,7 +2,9 @@ package ru.practicum.shareit.item;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import ru.practicum.shareit.exception.MethodNotAllowed;
 import ru.practicum.shareit.exception.NoSuchEntityException;
+import ru.practicum.shareit.exception.ValidationException;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.user.UserService;
 
@@ -22,8 +24,12 @@ public class ItemServiceImpl implements ItemService {
         } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 
-    public ItemDto patchItem(ItemDto item, Long userId) {
-        return new ItemDto();
+    public ItemDto patchItem(ItemDto item, Long itemId, Long userId) {
+        if (users.userExists(userId)) {
+            if (items.getOwnerId(itemId).equals(userId)) {
+                return items.updateItem(itemId, item);
+            } else throw new MethodNotAllowed("Неправильный полоьзователь!");
+        } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 
     public ItemDto getItem(Long itemId) {
@@ -36,5 +42,13 @@ public class ItemServiceImpl implements ItemService {
 
     public List<ItemDto> getItemsBySearch(String text) {
         return new ArrayList<>();
+    }
+
+    private void validateItem(ItemDto item) {
+        ValidationException err = null;
+        if (item.getIsAvailable() == null || item.getDescription() == null || item.getName() == null) {
+            err = new ValidationException("Нет данных о предмете!");
+        }
+        if (err != null) throw err;
     }
 }

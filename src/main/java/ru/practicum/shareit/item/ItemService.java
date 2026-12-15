@@ -7,7 +7,7 @@ import java.util.List;
 public interface ItemService {
     ItemDto saveItem(Long id, ItemDto item);
 
-    ItemDto patchItem(ItemDto item, Long userId);
+    ItemDto patchItem(ItemDto item, Long itemId, Long userId);
 
     ItemDto getItem(Long itemId);
 
