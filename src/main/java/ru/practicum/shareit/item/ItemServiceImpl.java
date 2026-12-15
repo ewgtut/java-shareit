@@ -20,6 +20,7 @@ public class ItemServiceImpl implements ItemService {
 
     public ItemDto saveItem(Long id, ItemDto item) {
         if (users.userExists(id)) {
+            validateItem(item);
             return items.save(id, item);
         } else throw new NoSuchEntityException("Нет такого пользователя!");
     }

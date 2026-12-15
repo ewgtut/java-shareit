@@ -19,8 +19,10 @@ public class ItemController {
         return itemService.saveItem(Long.valueOf(userId), item);
     }
 
-    @PatchMapping
-    public ItemDto patchItem(@RequestBody ItemDto item, @PathVariable(name = "itemId") long itemId, @RequestHeader("X-Sharer-User-Id") long userId) {
+    @PatchMapping("/{itemId}")
+    public ItemDto patchItem(@RequestBody ItemDto item,
+                             @PathVariable(name = "itemId") long itemId,
+                             @RequestHeader("X-Sharer-User-Id") long userId) {
         return itemService.patchItem(item, itemId, userId);
     }
 
