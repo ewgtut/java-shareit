@@ -25,9 +25,18 @@ public class UserServiceImpl implements UserService {
         return users.save(user);
     }
 
-    public UserDto updateUser(User user) {
-        if (userExists(user.getId())) {
-            return users.updateUser(user);
+    public UserDto updateUser(Long id, UserDto user) {
+        if (userExists(id)) {
+            if (user.getName() != null && !isNameValid(user)) {
+                throw new ValidationException("Name неправильного формата!");
+            }
+            if (user.getEmail() != null && !isEmailValid(user)) {
+                throw new ValidationException("Email неправильного формата!");
+            }
+            if (user.getEmail() != null && !isEmailUnique(user)) {
+                throw new ConflictException("Такое имя почты уже существует!");
+            }
+            return users.updateUser(id, user);
         } else {
             throw new NoSuchEntityException("Нет такого пользователя!");
         }
@@ -55,29 +64,35 @@ public class UserServiceImpl implements UserService {
     }
 
     private void validateUser(UserDto user) {
-        final String emailPattern = "^(.+)@(\\S+)$";
 
         ValidationException err = null;
-        if (user.getEmail() == null || user.getEmail().isBlank() || !user.getEmail().contains("@")) {
-            err = new ValidationException("E-mail не может быть пустым");
+        if (!isEmailValid(user)) {
+            err = new ValidationException("E-mail неправильного формата!");
         }
-        if (!Pattern.compile(emailPattern).matcher(user.getEmail()).matches()) {
-            err = new ValidationException("E-mail не правильного формата!");
-        }
-        if (user.getName() == null || user.getName().isBlank()) {
-            err = new ValidationException("Name не может быть пустым или с пробелом");
+        if (!isNameValid(user)) {
+            err = new ValidationException("Name неправильного формата!");
         }
         if (err != null) {
             throw err;
         }
     }
 
+    private boolean isEmailValid(UserDto user) {
+        final String emailPattern = "^(.+)@(\\S+)$";
+        return !(user.getEmail() == null || user.getEmail().isBlank() || !Pattern.compile(emailPattern).matcher(user.getEmail()).matches());
+    }
+
+    private boolean isNameValid(UserDto user) {
+        return !(user.getName() == null || user.getName().isBlank());
+    }
+
+    private boolean isEmailUnique(UserDto user) {
+        return !(users.containsEmail(user.getEmail()));
+    }
+
     private void checkIfUserFieldsAreUnique(UserDto user) {
         ConflictException err = null;
-        if (users.containsName(user.getName())) {
-            err = new ConflictException("Такое имя уже существует!");
-        }
-        if (users.containsEmail(user.getEmail())) {
+        if (isEmailUnique(user)) {
             err = new ConflictException("Такое имя почты уже существует!");
         }
         if (err != null) {

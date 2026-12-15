@@ -21,9 +21,9 @@ public class UserController {
         return userService.saveUser(user);
     }
 
-    @PutMapping
-    public UserDto updateUser(@RequestBody User user) {
-        return userService.updateUser(user);
+    @PatchMapping("/{userId}")
+    public UserDto updateUser(@PathVariable Long userId, @RequestBody UserDto user) {
+        return userService.updateUser(userId, user);
     }
 
     @DeleteMapping("/{userId}")

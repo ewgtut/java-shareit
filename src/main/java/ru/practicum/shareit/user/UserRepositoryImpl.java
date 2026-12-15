@@ -26,10 +26,15 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public UserDto updateUser(User user) {
-        deleteUser(user.getId());
-        users.add(user);
-        return UserMapper.toUserDto(user);
+    public UserDto updateUser(Long id, UserDto newUser) {
+        var oldUser = users.stream().filter((user) -> user.getId().equals(id)).findFirst().get();
+        if (newUser.getName() != null) {
+            oldUser.setName(newUser.getName());
+        }
+        if (newUser.getEmail() != null) {
+            oldUser.setEmail(newUser.getEmail());
+        }
+        return UserMapper.toUserDto(oldUser);
     }
 
     @Override

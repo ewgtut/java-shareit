@@ -7,7 +7,7 @@ public interface UserService {
 
     UserDto saveUser(UserDto user);
 
-    UserDto updateUser(User user);
+    UserDto updateUser(Long id, UserDto user);
 
     UserDto getUser(Long userId);
 

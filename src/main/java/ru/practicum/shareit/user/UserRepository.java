@@ -8,7 +8,7 @@ public interface UserRepository {
 
     UserDto save(UserDto user);
 
-    UserDto updateUser(User user);
+    UserDto updateUser(Long id, UserDto user);
 
     Optional<UserDto> getUser(Long userId);
 
