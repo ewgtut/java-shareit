@@ -92,7 +92,7 @@ public class UserServiceImpl implements UserService {
 
     private void checkIfUserFieldsAreUnique(UserDto user) {
         ConflictException err = null;
-        if (isEmailUnique(user)) {
+        if (!isEmailUnique(user)) {
             err = new ConflictException("Такое имя почты уже существует!");
         }
         if (err != null) {
