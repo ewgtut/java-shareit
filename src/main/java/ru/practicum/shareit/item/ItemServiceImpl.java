@@ -33,12 +33,18 @@ public class ItemServiceImpl implements ItemService {
         } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 
-    public ItemDto getItem(Long itemId) {
-        return new ItemDto();
+    public ItemDto getItem(Long itemId, Long userId) {
+        if (users.userExists(userId)) {
+            if (items.getItem(itemId).isPresent()) {
+                return items.getItem(itemId).get();
+            } else throw new NoSuchEntityException("Нет такого предмета!");
+        } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 
-    public List<ItemDto> getItems() {
-        return new ArrayList<>();
+    public List<ItemDto> getItems(Long userId) {
+        if (users.userExists(userId)) {
+            return items.getItems(userId);
+        } else throw new NoSuchEntityException("Нет такого пользователя!");
     }
 
     public List<ItemDto> getItemsBySearch(String text) {

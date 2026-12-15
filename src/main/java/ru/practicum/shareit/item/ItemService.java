@@ -9,9 +9,9 @@ public interface ItemService {
 
     ItemDto patchItem(ItemDto item, Long itemId, Long userId);
 
-    ItemDto getItem(Long itemId);
+    ItemDto getItem(Long itemId, Long userId);
 
-    List<ItemDto> getItems();
+    List<ItemDto> getItems(Long userId);
 
     List<ItemDto> getItemsBySearch(String text);
 }

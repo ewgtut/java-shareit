@@ -8,6 +8,8 @@ import ru.practicum.shareit.user.UserRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -18,8 +20,8 @@ public class ItemRepositoryImpl implements ItemRepository {
     private final List<Item> items = new ArrayList<>();
 
     @Override
-    public List<ItemDto> findAll() {
-        return items.stream().map((ItemMapper::toItemDto)).toList();
+    public List<ItemDto> getItems(Long userId) {
+        return items.stream().filter((item) -> userId.equals(item.getOwner().getId())).map((ItemMapper::toItemDto)).toList();
     }
 
     @Override
@@ -33,6 +35,16 @@ public class ItemRepositoryImpl implements ItemRepository {
     }
 
     @Override
+    public Optional<ItemDto> getItem(Long itemId) {
+        var item = items.stream().filter((i) -> Objects.equals(i.getId(), itemId)).findFirst();
+        if (item.isPresent()) {
+            return Optional.of(ItemMapper.toItemDto(item.get()));
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
     public ItemDto updateItem(Long id, ItemDto newItem) {
         var oldItem = items.stream().filter((streamItem) -> streamItem.getId().equals(id)).findFirst().get();
         if (newItem.getName() != null) {
@@ -40,6 +52,9 @@ public class ItemRepositoryImpl implements ItemRepository {
         }
         if (newItem.getDescription() != null) {
             oldItem.setDescription(newItem.getDescription());
+        }
+        if (newItem.getAvailable() != null) {
+            oldItem.setAvailable(newItem.getAvailable());
         }
         return ItemMapper.toItemDto(oldItem);
     }

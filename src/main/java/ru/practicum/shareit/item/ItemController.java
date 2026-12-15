@@ -28,12 +28,12 @@ public class ItemController {
 
     @GetMapping("/{itemId}")
     public ItemDto getItem(@PathVariable(name = "itemId") long itemId, @RequestHeader("X-Sharer-User-Id") long userId) {
-        return itemService.getItem(itemId);
+        return itemService.getItem(itemId, userId);
     }
 
     @GetMapping
     public List<ItemDto> getItems(@RequestHeader("X-Sharer-User-Id") long userId) {
-        return itemService.getItems();
+        return itemService.getItems(userId);
     }
 
     @GetMapping("/search")
