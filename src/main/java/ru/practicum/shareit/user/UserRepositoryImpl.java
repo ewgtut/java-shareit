@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Component
@@ -31,7 +32,7 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public Optional<UserDto> getUser(Long id) {
-        var user = users.stream().filter((u) -> u.getId() == id).findFirst();
+        var user = users.stream().filter((u) -> Objects.equals(u.getId(), id)).findFirst();
         if (user.isPresent()) {
             return Optional.of(UserMapper.toUserDto(user.get()));
         } else {
@@ -41,7 +42,7 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public void deleteUser(Long id) {
-        users.removeIf((user) -> user.getId() == id);
+        users.removeIf((user) -> Objects.equals(user.getId(), id));
     }
 
     private long getId() {
