@@ -47,6 +47,16 @@ public class UserRepositoryImpl implements UserRepository {
         users.removeIf((user) -> Objects.equals(user.getId(), id));
     }
 
+    @Override
+    public boolean containsName(String login) {
+        return users.stream().filter((user) -> user.getName().equals(login)).findFirst().isPresent();
+    }
+
+    @Override
+    public boolean containsEmail(String email) {
+        return users.stream().filter((user) -> user.getEmail().equals(email)).findFirst().isPresent();
+    }
+
     private long getId() {
         long lastId = users.stream()
                 .mapToLong(User::getId)

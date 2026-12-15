@@ -13,4 +13,8 @@ public interface UserRepository {
     Optional<UserDto> getUser(Long userId);
 
     void deleteUser(Long userId);
+
+    boolean containsName(String login);
+
+    boolean containsEmail(String email);
 }
