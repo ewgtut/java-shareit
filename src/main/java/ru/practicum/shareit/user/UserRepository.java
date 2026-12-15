@@ -6,7 +6,7 @@ import java.util.Optional;
 public interface UserRepository {
     List<UserDto> findAll();
 
-    UserDto save(User user);
+    UserDto save(UserDto user);
 
     UserDto updateUser(User user);
 

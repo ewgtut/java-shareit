@@ -18,7 +18,7 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public UserDto save(User user) {
+    public UserDto save(UserDto user) {
         user.setId(getId());
         users.add(user);
         return UserMapper.toUserDto(user);

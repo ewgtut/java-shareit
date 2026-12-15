@@ -5,7 +5,7 @@ import java.util.List;
 public interface UserService {
     List<UserDto> getAllUsers();
 
-    UserDto saveUser(User user);
+    UserDto saveUser(UserDto user);
 
     UserDto updateUser(User user);
 

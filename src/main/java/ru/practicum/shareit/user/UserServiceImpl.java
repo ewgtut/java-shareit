@@ -13,7 +13,7 @@ public class UserServiceImpl implements UserService {
         return users.findAll();
     }
 
-    public UserDto saveUser(User user) {
+    public UserDto saveUser(UserDto user) {
         return users.save(user);
     }
 
