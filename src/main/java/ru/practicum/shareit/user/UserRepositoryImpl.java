@@ -13,20 +13,19 @@ public class UserRepositoryImpl implements UserRepository {
     private final List<User> users = new ArrayList<>();
 
     @Override
-    public List<UserDto> findAll() {
-        return users.stream().map(UserMapper::toUserDto).toList();
+    public List<User> findAll() {
+        return users.stream().toList();
     }
 
     @Override
-    public UserDto save(UserDto user) {
-        var newUser = UserMapper.toUser(user);
-        newUser.setId(getId());
-        users.add(newUser);
-        return UserMapper.toUserDto(newUser);
+    public User save(User user) {
+        user.setId(getId());
+        users.add(user);
+        return user;
     }
 
     @Override
-    public UserDto updateUser(Long id, UserDto newUser) {
+    public User updateUser(Long id, User newUser) {
         var oldUser = users.stream().filter((user) -> user.getId().equals(id)).findFirst().get();
         if (newUser.getName() != null) {
             oldUser.setName(newUser.getName());
@@ -34,14 +33,14 @@ public class UserRepositoryImpl implements UserRepository {
         if (newUser.getEmail() != null) {
             oldUser.setEmail(newUser.getEmail());
         }
-        return UserMapper.toUserDto(oldUser);
+        return oldUser;
     }
 
     @Override
-    public Optional<UserDto> getUser(Long id) {
+    public Optional<User> getUser(Long id) {
         var user = users.stream().filter((u) -> Objects.equals(u.getId(), id)).findFirst();
         if (user.isPresent()) {
-            return Optional.of(UserMapper.toUserDto(user.get()));
+            return Optional.of(user.get());
         } else {
             return Optional.empty();
         }
@@ -54,12 +53,12 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public boolean containsName(String login) {
-        return users.stream().filter((user) -> user.getName().equals(login)).findFirst().isPresent();
+        return users.stream().anyMatch((user) -> user.getName().equals(login));
     }
 
     @Override
     public boolean containsEmail(String email) {
-        return users.stream().filter((user) -> user.getEmail().equals(email)).findFirst().isPresent();
+        return users.stream().anyMatch((user) -> user.getEmail().equals(email));
     }
 
     private long getId() {

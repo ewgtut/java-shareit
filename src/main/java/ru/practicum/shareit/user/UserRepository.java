@@ -4,13 +4,13 @@ import java.util.List;
 import java.util.Optional;
 
 public interface UserRepository {
-    List<UserDto> findAll();
+    List<User> findAll();
 
-    UserDto save(UserDto user);
+    User save(User user);
 
-    UserDto updateUser(Long id, UserDto user);
+    User updateUser(Long id, User user);
 
-    Optional<UserDto> getUser(Long userId);
+    Optional<User> getUser(Long userId);
 
     void deleteUser(Long userId);
 

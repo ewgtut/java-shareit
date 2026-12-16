@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, String> handleNoSuchEntityException(final ConflictException e) {
         return Map.of(
-                "error", "Существует конфликт с сущестующим состянием системы.",
+                "error", "Существует конфликт с текущим состянием системы.",
                 "errorMessage", e.getMessage()
         );
     }

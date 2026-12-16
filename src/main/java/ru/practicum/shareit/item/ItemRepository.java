@@ -1,20 +1,20 @@
 package ru.practicum.shareit.item;
 
-import ru.practicum.shareit.item.dto.ItemDto;
+import ru.practicum.shareit.item.model.Item;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface ItemRepository {
-    List<ItemDto> getItems(Long userId);
+    List<Item> getItems(Long userId);
 
-    List<ItemDto> getItemsBySearch(String text);
+    List<Item> getItemsBySearch(String text);
 
-    ItemDto save(Long id, ItemDto item);
+    Item save(Long id, Item item);
 
-    ItemDto updateItem(Long id, ItemDto item);
+    Item updateItem(Long id, Item item);
 
     Long getOwnerId(Long itemId);
 
-    Optional<ItemDto> getItem(Long itemId);
+    Optional<Item> getItem(Long itemId);
 }

@@ -19,47 +19,54 @@ public class ItemServiceImpl implements ItemService {
     private final UserService users;
 
     public ItemDto saveItem(Long id, ItemDto item) {
-        if (users.userExists(id)) {
-            validateItem(item);
-            return items.save(id, item);
-        } else throw new NoSuchEntityException("Нет такого пользователя!");
+        users.checkIfUserExists(id);
+        validateItem(item);
+        var modelItem = ItemMapper.toItem(item);
+        modelItem.setOwner(users.getUser(id));
+        return ItemMapper.toItemDto(items.save(id, modelItem));
     }
 
     public ItemDto patchItem(ItemDto item, Long itemId, Long userId) {
-        if (users.userExists(userId)) {
+        users.checkIfUserExists(userId);
+        if (itemExists(itemId)) {
             if (items.getOwnerId(itemId).equals(userId)) {
-                return items.updateItem(itemId, item);
+                return ItemMapper.toItemDto(items.updateItem(itemId, ItemMapper.toItem(item)));
             } else throw new MethodNotAllowed("Неправильный полоьзователь!");
-        } else throw new NoSuchEntityException("Нет такого пользователя!");
+        } else throw new NoSuchEntityException("Нет такого предмета!");
     }
 
     public ItemDto getItem(Long itemId, Long userId) {
-        if (users.userExists(userId)) {
-            if (items.getItem(itemId).isPresent()) {
-                return items.getItem(itemId).get();
-            } else throw new NoSuchEntityException("Нет такого предмета!");
-        } else throw new NoSuchEntityException("Нет такого пользователя!");
+        users.checkIfUserExists(userId);
+        if (items.getItem(itemId).isPresent()) {
+            return ItemMapper.toItemDto(items.getItem(itemId).get());
+        } else throw new NoSuchEntityException("Нет такого предмета!");
     }
 
     public List<ItemDto> getItems(Long userId) {
-        if (users.userExists(userId)) {
-            return items.getItems(userId);
-        } else throw new NoSuchEntityException("Нет такого пользователя!");
+        users.checkIfUserExists(userId);
+        return items.getItems(userId).stream().map(ItemMapper::toItemDto).toList();
     }
 
     public List<ItemDto> getItemsBySearch(String text, Long userId) {
-        if (users.userExists(userId)) {
-            if (text.isBlank()) {
-                return new ArrayList<>();
-            } else return items.getItemsBySearch(text.toUpperCase());
-        } else throw new NoSuchEntityException("Нет такого пользователя!");
+        users.checkIfUserExists(userId);
+        if (text == null || text.isBlank()) {
+            return new ArrayList<>();
+        } else return items.getItemsBySearch(text.toUpperCase()).stream().map(ItemMapper::toItemDto).toList();
     }
 
     private void validateItem(ItemDto item) {
         ValidationException err = null;
-        if (item.getAvailable() == null || item.getDescription() == null || item.getName() == null || item.getName().isBlank()) {
+        if (item.getAvailable() == null || item.getDescription() == null
+                || item.getName() == null || item.getName().isBlank() || item.getDescription().isBlank()) {
             err = new ValidationException("Нет данных о предмете!");
         }
         if (err != null) throw err;
+    }
+
+
+    @Override
+    public boolean itemExists(Long id) {
+        var item = items.getItem(id);
+        return item.isPresent();
     }
 }
