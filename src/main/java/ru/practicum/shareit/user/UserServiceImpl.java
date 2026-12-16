@@ -87,7 +87,7 @@ public class UserServiceImpl implements UserService {
     }
 
     public void checkIfUserExists(Long userId) {
-        if (userExists(userId))
+        if (!userExists(userId))
             throw new NoSuchEntityException(String.format("Нет пользователя c id - %d !", userId));
     }
 
