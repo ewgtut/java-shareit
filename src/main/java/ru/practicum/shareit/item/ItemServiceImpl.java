@@ -29,7 +29,7 @@ public class ItemServiceImpl implements ItemService {
     public ItemDto patchItem(ItemDto item, Long itemId, Long userId) {
         users.checkIfUserExists(userId);
         if (itemExists(itemId)) {
-            if (items.getOwnerId(itemId).equals(userId)) {
+            if (items.checkIfOwnerMatches(itemId, userId)) {
                 return ItemMapper.toItemDto(items.updateItem(itemId, ItemMapper.toItem(item)));
             } else throw new MethodNotAllowed("Неправильный полоьзователь!");
         } else throw new NoSuchEntityException("Нет такого предмета!");
@@ -69,4 +69,6 @@ public class ItemServiceImpl implements ItemService {
         var item = items.getItem(id);
         return item.isPresent();
     }
+
+
 }

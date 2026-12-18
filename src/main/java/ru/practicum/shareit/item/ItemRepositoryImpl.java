@@ -59,8 +59,20 @@ public class ItemRepositoryImpl implements ItemRepository {
         return oldItem;
     }
 
-    public Long getOwnerId(Long itemId) {
-        return items.stream().filter((item) -> item.getId().equals(itemId)).findFirst().get().getOwner().getId();
+    @Override
+    public boolean checkIfOwnerMatches(Long itemId, Long userId) {
+        if (itemId == null || userId == null) {
+            return false;
+        }
+        var item = getItem(itemId);
+        if (item.isEmpty()) {
+            return false;
+        }
+        var owner = item.get().getOwner();
+        if (owner == null || owner.getId() == null) {
+            return false;
+        }
+        return owner.getId().equals(userId);
     }
 
     private long getId() {

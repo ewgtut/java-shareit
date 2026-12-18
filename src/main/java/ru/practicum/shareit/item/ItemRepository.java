@@ -14,7 +14,7 @@ public interface ItemRepository {
 
     Item updateItem(Long id, Item item);
 
-    Long getOwnerId(Long itemId);
-
     Optional<Item> getItem(Long itemId);
+
+    boolean checkIfOwnerMatches(Long itemId, Long userId);
 }

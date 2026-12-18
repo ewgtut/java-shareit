@@ -16,4 +16,6 @@ public interface ItemService {
     List<ItemDto> getItemsBySearch(String text, Long userId);
 
     boolean itemExists(Long id);
+
+
 }

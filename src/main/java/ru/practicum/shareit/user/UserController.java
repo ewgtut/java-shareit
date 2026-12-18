@@ -1,5 +1,6 @@
 package ru.practicum.shareit.user;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,12 +18,12 @@ public class UserController {
     }
 
     @PostMapping
-    public UserDto saveNewUser(@RequestBody UserDto user) {
+    public UserDto saveNewUser(@Valid @RequestBody UserDto user) {
         return userService.saveUser(user);
     }
 
     @PatchMapping("/{userId}")
-    public UserDto updateUser(@PathVariable Long userId, @RequestBody UserDto user) {
+    public UserDto updateUser(@PathVariable Long userId, @Valid @RequestBody UserDto user) {
         return userService.updateUser(userId, user);
     }
 
