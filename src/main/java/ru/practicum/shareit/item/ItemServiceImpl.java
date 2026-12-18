@@ -6,6 +6,7 @@ import ru.practicum.shareit.exception.MethodNotAllowed;
 import ru.practicum.shareit.exception.NoSuchEntityException;
 import ru.practicum.shareit.exception.ValidationException;
 import ru.practicum.shareit.item.dto.ItemDto;
+import ru.practicum.shareit.user.UserMapper;
 import ru.practicum.shareit.user.UserService;
 
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public class ItemServiceImpl implements ItemService {
         users.checkIfUserExists(id);
         validateItem(item);
         var modelItem = ItemMapper.toItem(item);
-        modelItem.setOwner(users.getUser(id));
+        modelItem.setOwner(UserMapper.toUser(users.getUser(id)));
         return ItemMapper.toItemDto(items.save(id, modelItem));
     }
 
