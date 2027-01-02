@@ -11,6 +11,7 @@ public class BookingMapper {
         newBooking.setBooker(owner);
         newBooking.setStart(booking.getStart());
         newBooking.setEnd(booking.getEnd());
+        newBooking.setStatus(BookingStatus.WAITING);
         return newBooking;
     }
 
