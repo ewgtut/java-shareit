@@ -13,7 +13,5 @@ public interface UserService {
 
     void deleteUser(Long userId);
 
-    boolean userExists(Long id);
-
     void checkIfUserExists(Long userId);
 }
