@@ -14,5 +14,5 @@ public class CommentDto {
 
     private String authorName;
 
-    private LocalDateTime created;
+    private LocalDateTime created = LocalDateTime.now();
 }

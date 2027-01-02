@@ -51,8 +51,6 @@ public class BookingServiceImpl implements BookingService {
     @Override
     public BookingDetailedDto approveOrReject(Long bookingId, Boolean approved, Long userId) {
         checkIfBookingExists(bookingId);
-        userService.checkIfUserExists(userId);
-
         var booking = bookings.findById(bookingId).get();
         if (!Objects.equals(booking.getItem().getOwner().getId(), userId)) {
             throw new MethodNotAllowed("Неправильный полоьзователь!");
@@ -60,6 +58,7 @@ public class BookingServiceImpl implements BookingService {
         if (booking.getStatus() != BookingStatus.WAITING) {
             throw new ValidationException(String.format("Неверный статус аренды - %s", booking.getStatus().toString()));
         }
+        userService.checkIfUserExists(userId);
         booking.setStatus(approved ? BookingStatus.APPROVED : BookingStatus.REJECTED);
         return BookingMapper.toBookingDetailedDto(bookings.save(booking));
     }
@@ -67,6 +66,7 @@ public class BookingServiceImpl implements BookingService {
     @Override
     public List<BookingDetailedDto> getAllBookingsByUser(Long userId, BookingState state) {
         LocalDateTime presentTime = LocalDateTime.now();
+        userService.checkIfUserExists(userId);
         switch (state) {
             case BookingState.ALL:
                 return bookings.findByBookerIdOrderByStartDesc(userId)
@@ -93,6 +93,7 @@ public class BookingServiceImpl implements BookingService {
 
     public List<BookingDetailedDto> getAllBookingsByOwner(Long userId, BookingState state) {
         LocalDateTime presentTime = LocalDateTime.now();
+        userService.checkIfUserExists(userId);
         switch (state) {
             case BookingState.ALL:
                 return bookings.findByItemOwnerIdOrderByStartDesc(userId)
