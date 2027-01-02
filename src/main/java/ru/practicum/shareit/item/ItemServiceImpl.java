@@ -145,8 +145,8 @@ public class ItemServiceImpl implements ItemService {
         users.checkIfUserExists(userId);
         checkIfItemExists(itemId);
         if (!bookings.ifUserHasCompletedBooking(userId, itemId)) {
-            throw new ValidationException(String.format("Нет подходящей аренды для пользователя %d и предмета %d"
-                    , userId, itemId));
+            throw new ValidationException(String.format("Нет подходящей аренды для пользователя %d и предмета %d",
+                    userId, itemId));
         }
         Comment newComment = CommentMapper.toComment(comment, ItemMapper.toItem(getItem(itemId)),
                 UserMapper.toUser(users.getUser(userId)));

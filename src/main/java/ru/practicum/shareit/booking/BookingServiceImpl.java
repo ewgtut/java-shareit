@@ -130,8 +130,8 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public boolean ifUserHasCompletedBooking(Long userId, Long itemId) {
-        return bookings.existsByItemIdAndBookerIdAndStatusAndEndIsLessThanEqual(itemId, userId
-                , BookingStatus.APPROVED, LocalDateTime.now());
+        return bookings.existsByItemIdAndBookerIdAndStatusAndEndIsLessThanEqual(itemId, userId,
+                BookingStatus.APPROVED, LocalDateTime.now());
     }
 
 }
