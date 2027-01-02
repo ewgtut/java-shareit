@@ -41,7 +41,7 @@ public class ItemServiceImpl implements ItemService {
         users.checkIfUserExists(userId);
         if (itemExists(itemId)) {
             if (items.checkIfOwnerMatches(itemId, userId)) {
-                var existingItem = getItemWithOwnerCheck(itemId, userId);
+                var existingItem = items.findById(itemId).get();
                 if (item.getName() != null && !item.getName().isBlank()) {
                     existingItem.setName(item.getName());
                 }
@@ -51,7 +51,7 @@ public class ItemServiceImpl implements ItemService {
                 if (item.getAvailable() != null) {
                     existingItem.setAvailable(item.getAvailable());
                 }
-                return ItemMapper.toItemDto(items.save(ItemMapper.toItem(item)));
+                return ItemMapper.toItemDto(items.save(existingItem));
             } else throw new MethodNotAllowed("Неправильный полоьзователь!");
         } else throw new NoSuchEntityException("Нет такого предмета!");
     }
