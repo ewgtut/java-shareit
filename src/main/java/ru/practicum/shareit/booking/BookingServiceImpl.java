@@ -53,7 +53,7 @@ public class BookingServiceImpl implements BookingService {
         checkIfBookingExists(bookingId);
         var booking = bookings.findById(bookingId).get();
         if (!Objects.equals(booking.getItem().getOwner().getId(), userId)) {
-            throw new MethodNotAllowed("Неправильный полоьзователь!");
+            throw new ValidationException("Неправильный полоьзователь!");
         }
         if (booking.getStatus() != BookingStatus.WAITING) {
             throw new ValidationException(String.format("Неверный статус аренды - %s", booking.getStatus().toString()));
