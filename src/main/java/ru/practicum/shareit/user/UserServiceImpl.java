@@ -2,7 +2,6 @@ package ru.practicum.shareit.user;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import ru.practicum.shareit.exception.ConflictException;
 import ru.practicum.shareit.exception.NoSuchEntityException;
 import ru.practicum.shareit.exception.ValidationException;
 
@@ -15,47 +14,36 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository users;
 
+    @Override
     public List<UserDto> getAllUsers() {
         return users.findAll().stream().map(UserMapper::toUserDto).toList();
     }
 
+    @Override
     public UserDto saveUser(UserDto user) {
         validateUser(user);
-        checkIfUserFieldsAreUnique(user);
         return UserMapper.toUserDto(users.save(UserMapper.toUser(user)));
     }
 
+    @Override
     public UserDto updateUser(Long id, UserDto user) {
         checkIfUserExists(id);
+        var existingUser = UserMapper.toUserDto(users.findById(id).get());
         if (user.getName() != null && !isNameValid(user)) {
             throw new ValidationException("Name неправильного формата!");
         }
         if (user.getEmail() != null && !isEmailValid(user)) {
             throw new ValidationException("Email неправильного формата!");
         }
-        if (user.getEmail() != null && !isEmailUnique(user)) {
-            throw new ConflictException("Такое имя почты уже существует!");
+
+        if (user.getName() != null && !user.getName().isBlank()) {
+            existingUser.setName(user.getName());
         }
-        return UserMapper.toUserDto(users.updateUser(id, UserMapper.toUser(user)));
 
-    }
-
-    public UserDto getUser(Long userId) {
-        checkIfUserExists(userId);
-        return UserMapper.toUserDto(users.getUser(userId).get());
-
-    }
-
-    public void deleteUser(Long userId) {
-        checkIfUserExists(userId);
-        users.deleteUser(userId);
-
-    }
-
-    @Override
-    public boolean userExists(Long id) {
-        var user = users.getUser(id);
-        return user.isPresent();
+        if (user.getEmail() != null && !user.getEmail().isBlank()) {
+            existingUser.setEmail(user.getEmail());
+        }
+        return UserMapper.toUserDto(users.save(UserMapper.toUser(existingUser)));
     }
 
     private void validateUser(UserDto user) {
@@ -67,6 +55,18 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    @Override
+    public UserDto getUser(Long userId) {
+        checkIfUserExists(userId);
+        return UserMapper.toUserDto(users.findById(userId).get());
+    }
+
+    @Override
+    public void deleteUser(Long userId) {
+        checkIfUserExists(userId);
+        users.deleteById(userId);
+    }
+
     private boolean isEmailValid(UserDto user) {
         final String emailPattern = "^(.+)@(\\S+)$";
         return !(user.getEmail() == null || user.getEmail().isBlank() || !Pattern.compile(emailPattern).matcher(user.getEmail()).matches());
@@ -76,20 +76,9 @@ public class UserServiceImpl implements UserService {
         return !(user.getName() == null || user.getName().isBlank());
     }
 
-    private boolean isEmailUnique(UserDto user) {
-        return !(users.containsEmail(user.getEmail()));
-    }
-
-    private void checkIfUserFieldsAreUnique(UserDto user) {
-        if (!isEmailUnique(user)) {
-            throw new ConflictException("Такое имя почты уже существует!");
-        }
-    }
-
     public void checkIfUserExists(Long userId) {
-        if (!userExists(userId))
+        if (!users.existsById(userId))
             throw new NoSuchEntityException(String.format("Нет пользователя c id - %d !", userId));
     }
 
 }
-
