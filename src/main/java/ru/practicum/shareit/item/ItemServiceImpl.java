@@ -77,7 +77,7 @@ public class ItemServiceImpl implements ItemService {
         var newItemList = itemsList.stream().map(item -> {
             var newItem = ItemMapper.toItemDetailsDto(item);
             newItem.setComments(commentsList.stream().filter(comment -> {
-                return comment.getItem().getId() == item.getId();
+                return comment.getItem().getId().equals(item.getId());
             }).map(CommentMapper::toCommentDto).toList());
             return newItem;
         }).toList();
@@ -86,10 +86,10 @@ public class ItemServiceImpl implements ItemService {
                 .map(ItemDetailedDto::getId).toList(), BookingStatus.APPROVED);
         newItemList.stream().forEach(i -> {
             i.setLastBooking(bookingsList.stream()
-                    .filter(booking -> booking.getItemId() == i.getId())
+                    .filter(booking -> booking.getItemId().equals(i.getId()))
                     .min(Comparator.comparing(BookingDto::getStart)).orElse(null));
             i.setLastBooking(bookingsList.stream()
-                    .filter(booking -> booking.getItemId() == i.getId())
+                    .filter(booking -> booking.getItemId().equals(i.getId()))
                     .max(Comparator.comparing(BookingDto::getStart)).orElse(null));
         });
         return newItemList;

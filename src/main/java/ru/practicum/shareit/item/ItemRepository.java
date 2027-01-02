@@ -11,7 +11,7 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
     List<Item> findByOwnerIdOrderByIdAsc(Long ownerId);
 
     default boolean checkIfOwnerMatches(Long itemId, Long userId) {
-        return findById(itemId).get().getOwner().getId() == userId;
+        return findById(itemId).get().getOwner().getId().equals(userId);
     }
 
     @Query("select i from Item i "
