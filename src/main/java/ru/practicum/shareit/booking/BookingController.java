@@ -2,6 +2,7 @@ package ru.practicum.shareit.booking;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import ru.practicum.shareit.booking.dto.BookingDetailedDto;
 import ru.practicum.shareit.booking.dto.BookingDto;
 
 import java.util.List;
@@ -14,33 +15,33 @@ public class BookingController {
     private final BookingService bookingService;
 
     @PostMapping
-    public BookingDto create(@RequestBody BookingDto booking,
-                             @RequestHeader("X-Sharer-User-Id") Long userId) {
+    public BookingDetailedDto create(@RequestBody BookingDto booking,
+                                     @RequestHeader("X-Sharer-User-Id") Long userId) {
         return bookingService.create(booking, userId);
     }
 
     @PatchMapping("/{bookingId}")
-    public BookingDto approveOrReject(@PathVariable Long bookingId,
-                                      @RequestParam boolean approved,
-                                      @RequestHeader("X-Sharer-User-Id") Long userId) {
+    public BookingDetailedDto approveOrReject(@PathVariable Long bookingId,
+                                              @RequestParam boolean approved,
+                                              @RequestHeader("X-Sharer-User-Id") Long userId) {
         return bookingService.approveOrReject(bookingId, approved, userId);
     }
 
     @GetMapping("/{bookingId}")
-    public BookingDto getBooking(@PathVariable Long bookingId,
-                                 @RequestHeader("X-Sharer-User-Id") Long userId) {
+    public BookingDetailedDto getBooking(@PathVariable Long bookingId,
+                                         @RequestHeader("X-Sharer-User-Id") Long userId) {
         return bookingService.getBooking(bookingId, userId);
     }
 
     @GetMapping
-    public List<BookingDto> getAllBookingsByUser(
+    public List<BookingDetailedDto> getAllBookingsByUser(
             @RequestParam(defaultValue = "ALL") String state,
             @RequestHeader("X-Sharer-User-Id") Long userId) {
         return bookingService.getAllBookingsByUser(userId, BookingState.of(state));
     }
 
     @GetMapping("/owner")
-    public List<BookingDto> getAllBookingsByOwner(
+    public List<BookingDetailedDto> getAllBookingsByOwner(
             @RequestParam(defaultValue = "ALL") String state,
             @RequestHeader("X-Sharer-User-Id") Long userId) {
         return bookingService.getAllBookingsByOwner(userId, BookingState.of(state));
